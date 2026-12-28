@@ -2,8 +2,10 @@ package com.example.sw25floating
 
 import android.net.Uri
 import android.os.Bundle
+import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
+import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -19,6 +21,9 @@ class CharacterActivity : AppCompatActivity() {
 
     private lateinit var tvCharListInfo: TextView
     private lateinit var tvDerivedStats: TextView
+    private lateinit var spBuildMode: Spinner
+    private lateinit var spBuildRace: Spinner
+    private lateinit var spBuildRole: Spinner
 
     // 基本・パーソナル
     private lateinit var etGroup: EditText
@@ -70,10 +75,8 @@ class CharacterActivity : AppCompatActivity() {
     private lateinit var etHpAdd: EditText
     private lateinit var etMpAdd: EditText
 
-    // 全技能レベル入力欄（IDとキーのマップ）
     private val skillInputs = mutableMapOf<String, EditText>()
 
-    // 自由入力ブロック（特技・秘伝・クラフト・言語・影響表・所持品・名誉アイテム・メモ・履歴）
     private lateinit var etCommonClasses: EditText
     private lateinit var etCombatFeats: EditText
     private lateinit var etMysticArts: EditText
@@ -85,7 +88,6 @@ class CharacterActivity : AppCompatActivity() {
     private lateinit var etAppearanceMemo: EditText
     private lateinit var etSessionHistory: EditText
 
-    // メイン武器・防具・装飾品
     private lateinit var etWeaponName: EditText
     private lateinit var etWeaponUsage: EditText
     private lateinit var etWeaponReqStr: EditText
@@ -136,11 +138,14 @@ class CharacterActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_character)
         bindViews()
+        setupBuildSpinners()
 
         characters = CharacterStore.loadAll(this)
         if (characters.isNotEmpty()) applySheetToUi(characters.first()) else applySheetToUi(CharacterSheet())
         refreshListInfo()
 
+        findViewById<Button>(R.id.btn_run_auto_build).setOnClickListener { runAutoBuild() }
+        findViewById<Button>(R.id.btn_recalc).setOnClickListener { updateDerivedStats(buildSheetFromUi()) }
         findViewById<Button>(R.id.btn_char_select).setOnClickListener { showCharacterPicker() }
         findViewById<Button>(R.id.btn_char_new).setOnClickListener {
             applySheetToUi(CharacterSheet(characterName = "新規キャラ"))
@@ -191,9 +196,72 @@ class CharacterActivity : AppCompatActivity() {
         }
     }
 
+    private fun setupBuildSpinners() {
+        val modes = listOf(
+            "① 能力値のみ（ダイス自動）",
+            "② 能力値＋種族特徴・言語・穢れ",
+            "③ おまかせ一括（技能・武器まで）"
+        )
+        spBuildMode.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, modes)
+
+        val raceNames = CharacterDatabase.RACES.map { it.name }
+        spBuildRace.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, raceNames)
+
+        val roles = listOf("前衛戦士（ファイター）", "軽戦士（フェンサー）", "射手（シューター）", "魔法使い（ソーサラー）")
+        spBuildRole.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, roles)
+    }
+
+    private fun runAutoBuild() {
+        val mode = spBuildMode.selectedItemPosition
+        val race = CharacterDatabase.RACES[spBuildRace.selectedItemPosition]
+        val (tec, phy, spi) = CharacterDatabase.baseTecPhySpiFor(race.id)
+
+        // ① 能力値ダイス自動ロール（すべてのモードで実行）
+        etTec.setText(tec.toString())
+        etPhy.setText(phy.toString())
+        etSpi.setText(spi.toString())
+        etA.setText(CharacterDatabase.rollDiceExpr(race.diceA).toString())
+        etB.setText(CharacterDatabase.rollDiceExpr(race.diceB).toString())
+        etC.setText(CharacterDatabase.rollDiceExpr(race.diceC).toString())
+        etD.setText(CharacterDatabase.rollDiceExpr(race.diceD).toString())
+        etE.setText(CharacterDatabase.rollDiceExpr(race.diceE).toString())
+        etF.setText(CharacterDatabase.rollDiceExpr(race.diceF).toString())
+
+        // ② 種族特徴・言語・穢れをセット
+        if (mode >= 1) {
+            etRace.setText(race.name)
+            etRaceAbility.setText(race.features)
+            etLanguages.setText(race.languages)
+            etSin.setText(race.sin.toString())
+        }
+
+        // ③ おまかせ一括（技能・メイン武器までセット）
+        if (mode >= 2) {
+            val role = spBuildRole.selectedItem.toString()
+            val (skillsMap, weapon) = CharacterDatabase.buildPresetForRole(role)
+            skillInputs.values.forEach { it.setText("0") }
+            skillsMap.forEach { (k, v) -> skillInputs[k]?.setText(v.toString()) }
+            etWeaponName.setText(weapon.name)
+            etWeaponUsage.setText(weapon.usage)
+            etWeaponReqStr.setText(weapon.reqStr.toString())
+            etWeaponK.setText(weapon.k.toString())
+            etWeaponC.setText(weapon.critical.toString())
+            etWeaponDb.setText(weapon.extraDb.toString())
+            etWeaponCategory.setText(weapon.category)
+        }
+
+        val updated = buildSheetFromUi()
+        updateDerivedStats(updated)
+        Toast.makeText(this, "「${race.name}」でビルドを実行しました", Toast.LENGTH_SHORT).show()
+    }
+
     private fun bindViews() {
         tvCharListInfo = findViewById(R.id.tv_char_list_info)
         tvDerivedStats = findViewById(R.id.tv_derived_stats)
+        spBuildMode = findViewById(R.id.sp_build_mode)
+        spBuildRace = findViewById(R.id.sp_build_race)
+        spBuildRole = findViewById(R.id.sp_build_role)
+
         etGroup = findViewById(R.id.et_char_group)
         etTags = findViewById(R.id.et_char_tags)
         etName = findViewById(R.id.et_char_name)
@@ -242,7 +310,6 @@ class CharacterActivity : AppCompatActivity() {
         etHpAdd = findViewById(R.id.et_hp_add)
         etMpAdd = findViewById(R.id.et_mp_add)
 
-        // 技能レベルマップ
         skillInputs["lvFig"] = findViewById(R.id.et_lv_fig)
         skillInputs["lvGra"] = findViewById(R.id.et_lv_gra)
         skillInputs["lvBat"] = findViewById(R.id.et_lv_bat)
@@ -364,9 +431,7 @@ class CharacterActivity : AppCompatActivity() {
         etHpAdd.setText(s.hpAdd.toString())
         etMpAdd.setText(s.mpAdd.toString())
 
-        skillInputs.forEach { (key, editText) ->
-            editText.setText(s.skillLevel(key).toString())
-        }
+        skillInputs.forEach { (key, editText) -> editText.setText(s.skillLevel(key).toString()) }
 
         etCommonClasses.setText(s.commonClassesText)
         etCombatFeats.setText(s.combatFeatsText)
@@ -510,9 +575,11 @@ class CharacterActivity : AppCompatActivity() {
     private fun updateDerivedStats(s: CharacterSheet) {
         val w = s.weapons.first()
         tvDerivedStats.text =
-            "冒険者Lv:${s.adventurerLevel()}  HP:${s.maxHp()}  MP:${s.maxMp()}  生命抵抗:${s.vitResist()}  精神抵抗:${s.mndResist()}\n" +
-                "器:${s.dex()}(+${s.dexB()}) 敏:${s.agi()}(+${s.agiB()}) 筋:${s.str()}(+${s.strB()}) 生:${s.vit()}(+${s.vitB()}) 知:${s.intel()}(+${s.intB()}) 精:${s.mnd()}(+${s.mndB()})\n" +
-                "魔物知識:${s.monsterKnowledge()}  先制:${s.initiative()}  移動:${s.limitMove()}/${s.moveSpeed()}/${s.dashMove()}m\n" +
-                "武器抽出値 → k【${w.k}】@【${w.critical}】db【${s.calcWeaponDb(w)}】"
+            "冒険者Lv: ${s.adventurerLevel()}  |  HP: ${s.maxHp()}  |  MP: ${s.maxMp()}\n" +
+                "生命抵抗: ${s.vitResist()}  |  精神抵抗: ${s.mndResist()}  |  魔物知識: ${s.monsterKnowledge()}  |  先制: ${s.initiative()}\n" +
+                "器用:${s.dex()}(B+${s.dexB()}) 敏捷:${s.agi()}(B+${s.agiB()}) 筋力:${s.str()}(B+${s.strB()})\n" +
+                "生命:${s.vit()}(B+${s.vitB()}) 知力:${s.intel()}(B+${s.intB()}) 精神:${s.mnd()}(B+${s.mndB()})\n" +
+                "移動力: 制限${s.limitMove()}m / 通常${s.moveSpeed()}m / 全力${s.dashMove()}m\n" +
+                "武器抽出 → k【${w.k}】 @【${w.critical}】 db【${s.calcWeaponDb(w)}】"
     }
 }
