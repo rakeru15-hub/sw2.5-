@@ -8,117 +8,198 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="14dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="SW2.5 キャラクター管理"
-            android:textColor="@color/text_primary"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SW2.5 キャラクター管理（全項目）" android:textColor="@color/text_primary" android:textSize="19sp" android:textStyle="bold" />
+        <TextView android:id="@+id/tv_char_list_info" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="保存済みキャラ: 0名" android:textColor="@color/text_secondary" android:textSize="12sp" />
 
-        <TextView
-            android:id="@+id/tv_char_list_info"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="保存済みキャラ: 0名"
-            android:textColor="@color/text_secondary"
-            android:textSize="12sp" />
-
-        <!-- 操作ボタン行 -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="horizontal">
-            <Button android:id="@+id/btn_char_select" android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1" android:layout_marginEnd="3dp" android:text="切替" android:textSize="12sp" />
-            <Button android:id="@+id/btn_char_new" android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1" android:layout_marginHorizontal="2dp" android:text="新規" android:textSize="12sp" />
-            <Button android:id="@+id/btn_char_save" android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1" android:layout_marginHorizontal="2dp" android:backgroundTint="@color/accent_green" android:text="保存" android:textColor="#FFFFFF" android:textSize="12sp" />
-            <Button android:id="@+id/btn_char_delete" android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1" android:layout_marginStart="3dp" android:text="削除" android:textColor="@color/accent_red" android:textSize="12sp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+            <Button android:id="@+id/btn_char_select" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:layout_marginEnd="2dp" android:text="切替" android:textSize="11sp" />
+            <Button android:id="@+id/btn_char_new" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:layout_marginHorizontal="2dp" android:text="新規" android:textSize="11sp" />
+            <Button android:id="@+id/btn_char_save" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:layout_marginHorizontal="2dp" android:backgroundTint="@color/accent_green" android:text="保存" android:textColor="#FFFFFF" android:textSize="11sp" />
+            <Button android:id="@+id/btn_char_delete" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:layout_marginStart="2dp" android:text="削除" android:textColor="@color/accent_red" android:textSize="11sp" />
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:orientation="horizontal">
-            <Button android:id="@+id/btn_char_import" android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1" android:layout_marginEnd="4dp" android:text="JSON読込" android:textSize="12sp" />
-            <Button android:id="@+id/btn_char_export" android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1" android:layout_marginStart="4dp" android:text="JSON書出" android:textSize="12sp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal">
+            <Button android:id="@+id/btn_char_import" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:layout_marginEnd="3dp" android:text="JSON読込" android:textSize="11sp" />
+            <Button android:id="@+id/btn_char_export" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:layout_marginStart="3dp" android:text="JSON書出" android:textSize="11sp" />
         </LinearLayout>
 
-        <!-- 自動計算ステータス表示 -->
-        <TextView
-            android:id="@+id/tv_derived_stats"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:background="@drawable/bg_result_panel"
-            android:fontFamily="monospace"
-            android:padding="10dp"
-            android:text="自動計算値"
-            android:textColor="@color/text_primary"
-            android:textSize="12sp" />
+        <TextView android:id="@+id/tv_derived_stats" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_result_panel" android:fontFamily="monospace" android:padding="10dp" android:text="自動計算値" android:textColor="@color/text_primary" android:textSize="11sp" />
 
-        <!-- 基本情報 -->
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_result_panel" android:orientation="vertical" android:padding="12dp">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="基本情報" android:textColor="@color/text_primary" android:textStyle="bold" />
-            <EditText android:id="@+id/et_char_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="キャラクター名" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" />
-            <EditText android:id="@+id/et_char_race" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="種族（例: 人間）" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" />
-            <EditText android:id="@+id/et_char_player" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="プレイヤー名" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" />
-        </LinearLayout>
-
-        <!-- 能力値 -->
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_result_panel" android:orientation="vertical" android:padding="12dp">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="能力値（技・体・心 / A〜F）" android:textColor="@color/text_primary" android:textStyle="bold" />
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
-                <EditText android:id="@+id/et_stt_tec" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="技" android:inputType="number" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" />
-                <EditText android:id="@+id/et_stt_phy" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="体" android:inputType="number" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" />
-                <EditText android:id="@+id/et_stt_spi" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="心" android:inputType="number" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" />
+        <!-- 1. 基本情報・パーソナル -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_result_panel" android:orientation="vertical" android:padding="10dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="基本情報・パーソナル" android:textColor="@color/text_primary" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/et_char_group" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="pc/npc" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <EditText android:id="@+id/et_char_tags" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="2" android:hint="タグ" android:textColor="@color/text_primary" android:textSize="12sp" />
+            </LinearLayout>
+            <EditText android:id="@+id/et_char_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="キャラクター名" android:textColor="@color/text_primary" android:textSize="13sp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/et_char_aka" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="二つ名" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <EditText android:id="@+id/et_char_aka_ruby" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="フリガナ" android:textColor="@color/text_primary" android:textSize="12sp" />
+            </LinearLayout>
+            <EditText android:id="@+id/et_char_player" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="プレイヤー名" android:textColor="@color/text_primary" android:textSize="12sp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/et_char_race" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="種族" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <EditText android:id="@+id/et_char_race_ability" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="種族特徴" android:textColor="@color/text_primary" android:textSize="12sp" />
             </LinearLayout>
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                <EditText android:id="@+id/et_stt_a" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="A" android:inputType="number" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" />
-                <EditText android:id="@+id/et_stt_b" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="B" android:inputType="number" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" />
-                <EditText android:id="@+id/et_stt_c" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="C" android:inputType="number" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" />
-                <EditText android:id="@+id/et_stt_d" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="D" android:inputType="number" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" />
-                <EditText android:id="@+id/et_stt_e" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="E" android:inputType="number" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" />
-                <EditText android:id="@+id/et_stt_f" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="F" android:inputType="number" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- 技能レベル -->
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_result_panel" android:orientation="vertical" android:padding="12dp">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="主要技能レベル" android:textColor="@color/text_primary" android:textStyle="bold" />
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal">
-                <EditText android:id="@+id/et_lv_fig" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ﾌｧｲﾀｰ" android:inputType="number" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" android:textSize="12sp" />
-                <EditText android:id="@+id/et_lv_gra" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ｸﾞﾗｯﾌﾟ" android:inputType="number" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" android:textSize="12sp" />
-                <EditText android:id="@+id/et_lv_fen" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ﾌｪﾝｻｰ" android:inputType="number" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" android:textSize="12sp" />
+                <EditText android:id="@+id/et_char_age" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="年齢" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <EditText android:id="@+id/et_char_gender" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="性別" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <EditText android:id="@+id/et_char_sin" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="穢れ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="12sp" />
             </LinearLayout>
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                <EditText android:id="@+id/et_lv_sho" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ｼｭｰﾀｰ" android:inputType="number" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" android:textSize="12sp" />
-                <EditText android:id="@+id/et_lv_sor" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ｿｰｻﾗｰ" android:inputType="number" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" android:textSize="12sp" />
-                <EditText android:id="@+id/et_lv_sco" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ｽｶｳﾄ" android:inputType="number" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" android:textSize="12sp" />
+                <EditText android:id="@+id/et_char_birth" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="生まれ" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <EditText android:id="@+id/et_char_faith" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="信仰" android:textColor="@color/text_primary" android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- メイン武器 -->
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_result_panel" android:orientation="vertical" android:padding="12dp">
+        <!-- 2. レギュレーション・所持資産 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_result_panel" android:orientation="vertical" android:padding="10dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="レギュレーション・資産・名誉" android:textColor="@color/text_primary" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/et_char_exp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="経験点" android:inputType="number" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <EditText android:id="@+id/et_char_money" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="所持金G" android:inputType="numberSigned" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <EditText android:id="@+id/et_char_deposit" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="預金G" android:inputType="numberSigned" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <EditText android:id="@+id/et_char_debt" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="借金G" android:inputType="numberSigned" android:textColor="@color/text_primary" android:textSize="12sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/et_char_honor" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="名誉点" android:inputType="number" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <EditText android:id="@+id/et_char_dishonor" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="不名誉" android:inputType="number" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <EditText android:id="@+id/et_char_rank" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="2" android:hint="冒険者ランク" android:textColor="@color/text_primary" android:textSize="12sp" />
+            </LinearLayout>
+            <EditText android:id="@+id/et_char_reg_note" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="レギュレーション備考" android:textColor="@color/text_primary" android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- 3. 能力値（基本・A-F・成長・増強・サブ補正） -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_result_panel" android:orientation="vertical" android:padding="10dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="能力値（技・体・心 / A-F / 成長 / 増強）" android:textColor="@color/text_primary" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/et_stt_tec" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="技" android:inputType="number" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <EditText android:id="@+id/et_stt_phy" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="体" android:inputType="number" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <EditText android:id="@+id/et_stt_spi" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="心" android:inputType="number" android:textColor="@color/text_primary" android:textSize="12sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/et_stt_a" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="A" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_stt_b" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="B" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_stt_c" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="C" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_stt_d" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="D" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_stt_e" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="E" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_stt_f" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="F" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/et_grow_a" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="成A" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_grow_b" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="成B" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_grow_c" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="成C" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_grow_d" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="成D" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_grow_e" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="成E" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_grow_f" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="成F" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/et_add_a" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="増A" android:inputType="numberSigned" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_add_b" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="増B" android:inputType="numberSigned" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_add_c" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="増C" android:inputType="numberSigned" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_add_d" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="増D" android:inputType="numberSigned" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_add_e" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="増E" android:inputType="numberSigned" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_add_f" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="増F" android:inputType="numberSigned" android:textColor="@color/text_primary" android:textSize="11sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/et_vit_resist_add" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="生抵補" android:inputType="numberSigned" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_mnd_resist_add" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="精抵補" android:inputType="numberSigned" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_hp_add" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="HP補" android:inputType="numberSigned" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_mp_add" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="MP補" android:inputType="numberSigned" android:textColor="@color/text_primary" android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 4. 全技能 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_result_panel" android:orientation="vertical" android:padding="10dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="戦士系・魔法使い系・その他系 全技能" android:textColor="@color/text_primary" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/et_lv_fig" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ﾌｧｲﾀ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_gra" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ｸﾞﾗ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_bat" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ﾊﾞﾄﾀﾞﾝ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_vit" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ｳﾞｧｲﾀﾙ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_fen" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ﾌｪﾝｻ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_sho" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ｼｭｰﾀ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/et_lv_sor" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ｿｰｻ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_con" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ｺﾝｼﾞｬ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_pri" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ﾌﾟﾘ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_mag" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ﾏｷﾞﾃ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_fai" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ﾌｪｱﾘ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/et_lv_dru" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ﾄﾞﾙｲ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_dem" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ﾃﾞﾓﾙ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_aby" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ｱﾋﾞｽ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_bib" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ﾋﾞﾌﾞﾘ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_wit" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ｳｨｯﾁ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/et_lv_sco" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ｽｶｳﾄ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_ran" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ﾚﾝｼﾞ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_sag" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ｾｰｼﾞ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_enh" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ｴﾝﾊﾝ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_bar" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ﾊﾞｰﾄﾞ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_rid" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ﾗｲﾀﾞ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/et_lv_alc" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ｱﾙｹﾐ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_geo" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ｼﾞｵﾏ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_war" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ｳｫｰﾘ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_dar" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ﾀﾞｰｸﾊ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_lv_phy" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="ﾌｨｼﾞﾏ" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+            </LinearLayout>
+            <EditText android:id="@+id/et_common_classes" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="一般技能（例: 農夫3 / 鍛冶屋2）" android:textColor="@color/text_primary" android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- 5. 戦闘特技・秘伝・練技等・言語 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_result_panel" android:orientation="vertical" android:padding="10dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="戦闘特技・秘伝・練技・言語・影響表" android:textColor="@color/text_primary" android:textStyle="bold" />
+            <EditText android:id="@+id/et_combat_feats" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="戦闘特技（改行区切り）" android:inputType="textMultiLine" android:minLines="2" android:textColor="@color/text_primary" android:textSize="12sp" />
+            <EditText android:id="@+id/et_mystic_arts" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="秘伝・秘伝魔法／地域魔法" android:inputType="textMultiLine" android:textColor="@color/text_primary" android:textSize="12sp" />
+            <EditText android:id="@+id/et_crafts" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="練技・呪歌・騎芸・賦術・鼓咆・占瞳など" android:inputType="textMultiLine" android:textColor="@color/text_primary" android:textSize="12sp" />
+            <EditText android:id="@+id/et_languages" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="言語（会話／読文）" android:inputType="textMultiLine" android:textColor="@color/text_primary" android:textSize="12sp" />
+            <EditText android:id="@+id/et_status_effects" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="各種影響表（アビス侵蝕・魔動義体など）" android:textColor="@color/text_primary" android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- 6. 武器・防具・装飾品 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_result_panel" android:orientation="vertical" android:padding="10dp">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="メイン武器（プリセットへ紐付け）" android:textColor="@color/text_primary" android:textStyle="bold" />
-            <EditText android:id="@+id/et_weapon_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="武器名（例: ロングソード）" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" />
+            <EditText android:id="@+id/et_weapon_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="武器名" android:textColor="@color/text_primary" android:textSize="12sp" />
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                <EditText android:id="@+id/et_weapon_k" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="威力k" android:inputType="number" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" />
-                <EditText android:id="@+id/et_weapon_c" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="C値@" android:inputType="number" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" />
-                <EditText android:id="@+id/et_weapon_db" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="追加D補正" android:inputType="numberSigned" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" />
+                <EditText android:id="@+id/et_weapon_usage" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="用法" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_weapon_req_str" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="必筋" android:inputType="number" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_weapon_hit" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="命中補" android:inputType="numberSigned" android:textColor="@color/text_primary" android:textSize="11sp" />
+                <EditText android:id="@+id/et_weapon_category" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.5" android:hint="カテゴリ" android:textColor="@color/text_primary" android:textSize="11sp" />
             </LinearLayout>
-            <Button
-                android:id="@+id/btn_link_preset"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:backgroundTint="@color/accent_blue"
-                android:text="選択中プリセットに紐付けて反映"
-                android:textColor="#FFFFFF" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/et_weapon_k" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="威力k" android:inputType="number" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <EditText android:id="@+id/et_weapon_c" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="C値@" android:inputType="number" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <EditText android:id="@+id/et_weapon_db" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="追加D補正" android:inputType="numberSigned" android:textColor="@color/text_primary" android:textSize="12sp" />
+            </LinearLayout>
+            <EditText android:id="@+id/et_weapon_note" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="武器備考（@防護点+1 等）" android:textColor="@color/text_primary" android:textSize="12sp" />
+            <Button android:id="@+id/btn_link_preset" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:backgroundTint="@color/accent_blue" android:text="選択中プリセットに紐付けて反映" android:textColor="#FFFFFF" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="防具・装飾品" android:textColor="@color/text_primary" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/et_armor_name" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="2" android:hint="防具名" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <EditText android:id="@+id/et_armor_category" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.5" android:hint="分類" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <EditText android:id="@+id/et_armor_def" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="防護" android:inputType="number" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <EditText android:id="@+id/et_armor_eva" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="回避" android:inputType="numberSigned" android:textColor="@color/text_primary" android:textSize="12sp" />
+            </LinearLayout>
+            <EditText android:id="@+id/et_accessories_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="装飾品（頭: ○○ の形式で改行）" android:inputType="textMultiLine" android:minLines="3" android:textColor="@color/text_primary" android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- 7. 所持品・名誉アイテム・メモ・履歴 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_result_panel" android:orientation="vertical" android:padding="10dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="所持品・名誉アイテム・メモ・履歴" android:textColor="@color/text_primary" android:textStyle="bold" />
+            <EditText android:id="@+id/et_items" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="所持品" android:inputType="textMultiLine" android:minLines="2" android:textColor="@color/text_primary" android:textSize="12sp" />
+            <EditText android:id="@+id/et_honor_items" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="名誉アイテム" android:inputType="textMultiLine" android:textColor="@color/text_primary" android:textSize="12sp" />
+            <EditText android:id="@+id/et_appearance_memo" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="容姿・経歴・その他メモ" android:inputType="textMultiLine" android:minLines="2" android:textColor="@color/text_primary" android:textSize="12sp" />
+            <EditText android:id="@+id/et_session_history" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="セッション履歴" android:inputType="textMultiLine" android:minLines="2" android:textColor="@color/text_primary" android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>
