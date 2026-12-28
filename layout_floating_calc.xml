@@ -52,6 +52,111 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
+        <!-- ワンタップ プリセット6枠（タップ読込・長押し保存） -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/float_preset_0"
+                android:layout_width="0dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_preset_chip"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:paddingHorizontal="2dp"
+                android:text="枠1"
+                android:textColor="@color/text_primary"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/float_preset_1"
+                android:layout_width="0dp"
+                android:layout_height="24dp"
+                android:layout_marginHorizontal="1.5dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_preset_chip"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:paddingHorizontal="2dp"
+                android:text="枠2"
+                android:textColor="@color/text_primary"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/float_preset_2"
+                android:layout_width="0dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_preset_chip"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:paddingHorizontal="2dp"
+                android:text="枠3"
+                android:textColor="@color/text_primary"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/float_preset_3"
+                android:layout_width="0dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_preset_chip"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:paddingHorizontal="2dp"
+                android:text="枠4"
+                android:textColor="@color/text_primary"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/float_preset_4"
+                android:layout_width="0dp"
+                android:layout_height="24dp"
+                android:layout_marginHorizontal="1.5dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_preset_chip"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:paddingHorizontal="2dp"
+                android:text="枠5"
+                android:textColor="@color/text_primary"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/float_preset_5"
+                android:layout_width="0dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_preset_chip"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:paddingHorizontal="2dp"
+                android:text="枠6"
+                android:textColor="@color/text_primary"
+                android:textSize="10sp" />
+        </LinearLayout>
+
         <!-- k【◯◯】@【◯◯】db【◯◯】 -->
         <LinearLayout
             android:layout_width="match_parent"
@@ -148,7 +253,7 @@
         <!-- スクロール可能な結果エリア -->
         <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="120dp"
+            android:layout_height="110dp"
             android:layout_marginTop="8dp"
             android:background="@drawable/bg_result_panel"
             android:padding="8dp">
