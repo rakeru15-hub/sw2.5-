@@ -23,7 +23,7 @@ jobs:
 
           mv proguard-rules.pro app/proguard-rules.pro
           mv AndroidManifest.xml app/src/main/AndroidManifest.xml
-          mv sw25_rating_table.json sw25_item_and_mount_data.json sw25_skills_and_magic_database-1.json app/src/main/assets/
+          mv sw25_rating_table.json sw25_character_creation_database.json sw25_item_and_mount_data.json sw25_skills_and_magic_database-1.json app/src/main/assets/
 
           mv CalcModels.kt PresetStore.kt CharacterModels.kt CharacterStore.kt CharacterDatabase.kt GameDatabase.kt CharacterActivity.kt FloatingCalcService.kt MainActivity.kt RatingCalculator.kt app/src/main/java/com/example/sw25floating/
           
