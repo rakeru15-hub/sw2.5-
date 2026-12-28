@@ -48,7 +48,9 @@ object PresetStore {
         baseK: Int,
         baseCritical: Int,
         baseDb: Int,
-        modifiers: List<StatModifier> = emptyList()
+        modifiers: List<StatModifier> = emptyList(),
+        linkedCharacterId: String? = null,
+        linkedWeaponIndex: Int = 0
     ): List<CalcPreset> {
         val list = loadAll(context).toMutableList()
         val idx = slot.coerceIn(0, SLOT_COUNT - 1)
@@ -60,7 +62,9 @@ object PresetStore {
             baseCritical = baseCritical.coerceAtLeast(3),
             baseDb = baseDb,
             modifiers = modifiers,
-            isEmpty = false
+            isEmpty = false,
+            linkedCharacterId = linkedCharacterId,
+            linkedWeaponIndex = linkedWeaponIndex
         )
         saveAll(context, list)
         setActiveSlot(context, idx)
