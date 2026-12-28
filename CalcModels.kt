@@ -40,8 +40,8 @@ data class StatModifier(
  * プリセット1枠分（将来のキャラクターデータ・コマンド戦闘へそのまま紐付け可能）
  */
 data class CalcPreset(
-    val slot: Int,
-    val name: String,
+    val slot: Int,                  // 0..5
+    val name: String,               // 自由変更できる表示名
     val baseK: Int = 25,
     val baseCritical: Int = 10,
     val baseDb: Int = 0,
@@ -70,6 +70,8 @@ data class CalcPreset(
         put("baseCritical", baseCritical)
         put("baseDb", baseDb)
         put("isEmpty", isEmpty)
+        put("linkedCharacterId", linkedCharacterId ?: "")
+        put("linkedWeaponIndex", linkedWeaponIndex)
         put("modifiers", JSONArray().apply {
             modifiers.forEach { put(it.toJson()) }
         })
@@ -83,7 +85,9 @@ data class CalcPreset(
             baseCritical = 10,
             baseDb = 0,
             modifiers = emptyList(),
-            isEmpty = true
+            isEmpty = true,
+            linkedCharacterId = null,
+            linkedWeaponIndex = 0
         )
 
         fun fromJson(obj: JSONObject, fallbackSlot: Int): CalcPreset {
@@ -101,7 +105,9 @@ data class CalcPreset(
                 baseCritical = obj.optInt("baseCritical", 10),
                 baseDb = obj.optInt("baseDb", 0),
                 modifiers = mods,
-                isEmpty = obj.optBoolean("isEmpty", true)
+                isEmpty = obj.optBoolean("isEmpty", true),
+                linkedCharacterId = obj.optString("linkedCharacterId", "").ifBlank { null },
+                linkedWeaponIndex = obj.optInt("linkedWeaponIndex", 0)
             )
         }
     }
