@@ -10,6 +10,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import org.json.JSONObject
+import java.util.UUID
 
 class CharacterActivity : AppCompatActivity() {
 
@@ -19,9 +20,30 @@ class CharacterActivity : AppCompatActivity() {
     private lateinit var tvCharListInfo: TextView
     private lateinit var tvDerivedStats: TextView
 
+    // 基本・パーソナル
+    private lateinit var etGroup: EditText
+    private lateinit var etTags: EditText
     private lateinit var etName: EditText
-    private lateinit var etRace: EditText
+    private lateinit var etAka: EditText
+    private lateinit var etAkaRuby: EditText
     private lateinit var etPlayer: EditText
+    private lateinit var etExp: EditText
+    private lateinit var etMoney: EditText
+    private lateinit var etDeposit: EditText
+    private lateinit var etDebt: EditText
+    private lateinit var etHonor: EditText
+    private lateinit var etDishonor: EditText
+    private lateinit var etRank: EditText
+    private lateinit var etRegNote: EditText
+    private lateinit var etRace: EditText
+    private lateinit var etRaceAbility: EditText
+    private lateinit var etAge: EditText
+    private lateinit var etGender: EditText
+    private lateinit var etSin: EditText
+    private lateinit var etBirth: EditText
+    private lateinit var etFaith: EditText
+
+    // 能力値
     private lateinit var etTec: EditText
     private lateinit var etPhy: EditText
     private lateinit var etSpi: EditText
@@ -31,16 +53,53 @@ class CharacterActivity : AppCompatActivity() {
     private lateinit var etD: EditText
     private lateinit var etE: EditText
     private lateinit var etF: EditText
-    private lateinit var etLvFig: EditText
-    private lateinit var etLvGra: EditText
-    private lateinit var etLvFen: EditText
-    private lateinit var etLvSho: EditText
-    private lateinit var etLvSor: EditText
-    private lateinit var etLvSco: EditText
+    private lateinit var etGrowA: EditText
+    private lateinit var etGrowB: EditText
+    private lateinit var etGrowC: EditText
+    private lateinit var etGrowD: EditText
+    private lateinit var etGrowE: EditText
+    private lateinit var etGrowF: EditText
+    private lateinit var etAddA: EditText
+    private lateinit var etAddB: EditText
+    private lateinit var etAddC: EditText
+    private lateinit var etAddD: EditText
+    private lateinit var etAddE: EditText
+    private lateinit var etAddF: EditText
+    private lateinit var etVitResistAdd: EditText
+    private lateinit var etMndResistAdd: EditText
+    private lateinit var etHpAdd: EditText
+    private lateinit var etMpAdd: EditText
+
+    // 全技能レベル入力欄（IDとキーのマップ）
+    private val skillInputs = mutableMapOf<String, EditText>()
+
+    // 自由入力ブロック（特技・秘伝・クラフト・言語・影響表・所持品・名誉アイテム・メモ・履歴）
+    private lateinit var etCommonClasses: EditText
+    private lateinit var etCombatFeats: EditText
+    private lateinit var etMysticArts: EditText
+    private lateinit var etCrafts: EditText
+    private lateinit var etLanguages: EditText
+    private lateinit var etStatusEffects: EditText
+    private lateinit var etItems: EditText
+    private lateinit var etHonorItems: EditText
+    private lateinit var etAppearanceMemo: EditText
+    private lateinit var etSessionHistory: EditText
+
+    // メイン武器・防具・装飾品
     private lateinit var etWeaponName: EditText
+    private lateinit var etWeaponUsage: EditText
+    private lateinit var etWeaponReqStr: EditText
+    private lateinit var etWeaponHit: EditText
     private lateinit var etWeaponK: EditText
     private lateinit var etWeaponC: EditText
     private lateinit var etWeaponDb: EditText
+    private lateinit var etWeaponCategory: EditText
+    private lateinit var etWeaponNote: EditText
+    private lateinit var etArmorName: EditText
+    private lateinit var etArmorCategory: EditText
+    private lateinit var etArmorDef: EditText
+    private lateinit var etArmorEva: EditText
+    private lateinit var etAccessoriesText: EditText
 
     private val exportLauncher =
         registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
@@ -76,45 +135,15 @@ class CharacterActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_character)
-
-        tvCharListInfo = findViewById(R.id.tv_char_list_info)
-        tvDerivedStats = findViewById(R.id.tv_derived_stats)
-
-        etName = findViewById(R.id.et_char_name)
-        etRace = findViewById(R.id.et_char_race)
-        etPlayer = findViewById(R.id.et_char_player)
-        etTec = findViewById(R.id.et_stt_tec)
-        etPhy = findViewById(R.id.et_stt_phy)
-        etSpi = findViewById(R.id.et_stt_spi)
-        etA = findViewById(R.id.et_stt_a)
-        etB = findViewById(R.id.et_stt_b)
-        etC = findViewById(R.id.et_stt_c)
-        etD = findViewById(R.id.et_stt_d)
-        etE = findViewById(R.id.et_stt_e)
-        etF = findViewById(R.id.et_stt_f)
-        etLvFig = findViewById(R.id.et_lv_fig)
-        etLvGra = findViewById(R.id.et_lv_gra)
-        etLvFen = findViewById(R.id.et_lv_fen)
-        etLvSho = findViewById(R.id.et_lv_sho)
-        etLvSor = findViewById(R.id.et_lv_sor)
-        etLvSco = findViewById(R.id.et_lv_sco)
-        etWeaponName = findViewById(R.id.et_weapon_name)
-        etWeaponK = findViewById(R.id.et_weapon_k)
-        etWeaponC = findViewById(R.id.et_weapon_c)
-        etWeaponDb = findViewById(R.id.et_weapon_db)
+        bindViews()
 
         characters = CharacterStore.loadAll(this)
-        if (characters.isNotEmpty()) {
-            applySheetToUi(characters.first())
-        } else {
-            applySheetToUi(CharacterSheet())
-        }
+        if (characters.isNotEmpty()) applySheetToUi(characters.first()) else applySheetToUi(CharacterSheet())
         refreshListInfo()
 
         findViewById<Button>(R.id.btn_char_select).setOnClickListener { showCharacterPicker() }
         findViewById<Button>(R.id.btn_char_new).setOnClickListener {
-            val fresh = CharacterSheet(characterName = "新規キャラ")
-            applySheetToUi(fresh)
+            applySheetToUi(CharacterSheet(characterName = "新規キャラ"))
             Toast.makeText(this, "新規作成フォームを開きました", Toast.LENGTH_SHORT).show()
         }
         findViewById<Button>(R.id.btn_char_save).setOnClickListener {
@@ -162,6 +191,113 @@ class CharacterActivity : AppCompatActivity() {
         }
     }
 
+    private fun bindViews() {
+        tvCharListInfo = findViewById(R.id.tv_char_list_info)
+        tvDerivedStats = findViewById(R.id.tv_derived_stats)
+        etGroup = findViewById(R.id.et_char_group)
+        etTags = findViewById(R.id.et_char_tags)
+        etName = findViewById(R.id.et_char_name)
+        etAka = findViewById(R.id.et_char_aka)
+        etAkaRuby = findViewById(R.id.et_char_aka_ruby)
+        etPlayer = findViewById(R.id.et_char_player)
+        etExp = findViewById(R.id.et_char_exp)
+        etMoney = findViewById(R.id.et_char_money)
+        etDeposit = findViewById(R.id.et_char_deposit)
+        etDebt = findViewById(R.id.et_char_debt)
+        etHonor = findViewById(R.id.et_char_honor)
+        etDishonor = findViewById(R.id.et_char_dishonor)
+        etRank = findViewById(R.id.et_char_rank)
+        etRegNote = findViewById(R.id.et_char_reg_note)
+        etRace = findViewById(R.id.et_char_race)
+        etRaceAbility = findViewById(R.id.et_char_race_ability)
+        etAge = findViewById(R.id.et_char_age)
+        etGender = findViewById(R.id.et_char_gender)
+        etSin = findViewById(R.id.et_char_sin)
+        etBirth = findViewById(R.id.et_char_birth)
+        etFaith = findViewById(R.id.et_char_faith)
+
+        etTec = findViewById(R.id.et_stt_tec)
+        etPhy = findViewById(R.id.et_stt_phy)
+        etSpi = findViewById(R.id.et_stt_spi)
+        etA = findViewById(R.id.et_stt_a)
+        etB = findViewById(R.id.et_stt_b)
+        etC = findViewById(R.id.et_stt_c)
+        etD = findViewById(R.id.et_stt_d)
+        etE = findViewById(R.id.et_stt_e)
+        etF = findViewById(R.id.et_stt_f)
+        etGrowA = findViewById(R.id.et_grow_a)
+        etGrowB = findViewById(R.id.et_grow_b)
+        etGrowC = findViewById(R.id.et_grow_c)
+        etGrowD = findViewById(R.id.et_grow_d)
+        etGrowE = findViewById(R.id.et_grow_e)
+        etGrowF = findViewById(R.id.et_grow_f)
+        etAddA = findViewById(R.id.et_add_a)
+        etAddB = findViewById(R.id.et_add_b)
+        etAddC = findViewById(R.id.et_add_c)
+        etAddD = findViewById(R.id.et_add_d)
+        etAddE = findViewById(R.id.et_add_e)
+        etAddF = findViewById(R.id.et_add_f)
+        etVitResistAdd = findViewById(R.id.et_vit_resist_add)
+        etMndResistAdd = findViewById(R.id.et_mnd_resist_add)
+        etHpAdd = findViewById(R.id.et_hp_add)
+        etMpAdd = findViewById(R.id.et_mp_add)
+
+        // 技能レベルマップ
+        skillInputs["lvFig"] = findViewById(R.id.et_lv_fig)
+        skillInputs["lvGra"] = findViewById(R.id.et_lv_gra)
+        skillInputs["lvBat"] = findViewById(R.id.et_lv_bat)
+        skillInputs["lvVit"] = findViewById(R.id.et_lv_vit)
+        skillInputs["lvFen"] = findViewById(R.id.et_lv_fen)
+        skillInputs["lvSho"] = findViewById(R.id.et_lv_sho)
+        skillInputs["lvSor"] = findViewById(R.id.et_lv_sor)
+        skillInputs["lvCon"] = findViewById(R.id.et_lv_con)
+        skillInputs["lvPri"] = findViewById(R.id.et_lv_pri)
+        skillInputs["lvMag"] = findViewById(R.id.et_lv_mag)
+        skillInputs["lvFai"] = findViewById(R.id.et_lv_fai)
+        skillInputs["lvDru"] = findViewById(R.id.et_lv_dru)
+        skillInputs["lvDem"] = findViewById(R.id.et_lv_dem)
+        skillInputs["lvAby"] = findViewById(R.id.et_lv_aby)
+        skillInputs["lvBib"] = findViewById(R.id.et_lv_bib)
+        skillInputs["lvWit"] = findViewById(R.id.et_lv_wit)
+        skillInputs["lvSco"] = findViewById(R.id.et_lv_sco)
+        skillInputs["lvRan"] = findViewById(R.id.et_lv_ran)
+        skillInputs["lvSag"] = findViewById(R.id.et_lv_sag)
+        skillInputs["lvEnh"] = findViewById(R.id.et_lv_enh)
+        skillInputs["lvBar"] = findViewById(R.id.et_lv_bar)
+        skillInputs["lvRid"] = findViewById(R.id.et_lv_rid)
+        skillInputs["lvAlc"] = findViewById(R.id.et_lv_alc)
+        skillInputs["lvGeo"] = findViewById(R.id.et_lv_geo)
+        skillInputs["lvWar"] = findViewById(R.id.et_lv_war)
+        skillInputs["lvDar"] = findViewById(R.id.et_lv_dar)
+        skillInputs["lvPhy"] = findViewById(R.id.et_lv_phy)
+
+        etCommonClasses = findViewById(R.id.et_common_classes)
+        etCombatFeats = findViewById(R.id.et_combat_feats)
+        etMysticArts = findViewById(R.id.et_mystic_arts)
+        etCrafts = findViewById(R.id.et_crafts)
+        etLanguages = findViewById(R.id.et_languages)
+        etStatusEffects = findViewById(R.id.et_status_effects)
+        etItems = findViewById(R.id.et_items)
+        etHonorItems = findViewById(R.id.et_honor_items)
+        etAppearanceMemo = findViewById(R.id.et_appearance_memo)
+        etSessionHistory = findViewById(R.id.et_session_history)
+
+        etWeaponName = findViewById(R.id.et_weapon_name)
+        etWeaponUsage = findViewById(R.id.et_weapon_usage)
+        etWeaponReqStr = findViewById(R.id.et_weapon_req_str)
+        etWeaponHit = findViewById(R.id.et_weapon_hit)
+        etWeaponK = findViewById(R.id.et_weapon_k)
+        etWeaponC = findViewById(R.id.et_weapon_c)
+        etWeaponDb = findViewById(R.id.et_weapon_db)
+        etWeaponCategory = findViewById(R.id.et_weapon_category)
+        etWeaponNote = findViewById(R.id.et_weapon_note)
+        etArmorName = findViewById(R.id.et_armor_name)
+        etArmorCategory = findViewById(R.id.et_armor_category)
+        etArmorDef = findViewById(R.id.et_armor_def)
+        etArmorEva = findViewById(R.id.et_armor_eva)
+        etAccessoriesText = findViewById(R.id.et_accessories_text)
+    }
+
     private fun refreshListInfo() {
         tvCharListInfo.text = "保存済みキャラ: ${characters.size}名"
     }
@@ -174,17 +310,34 @@ class CharacterActivity : AppCompatActivity() {
         val names = characters.map { "${it.characterName}（Lv.${it.adventurerLevel()} / ${it.race}）" }.toTypedArray()
         AlertDialog.Builder(this)
             .setTitle("キャラクター選択")
-            .setItems(names) { _, which ->
-                applySheetToUi(characters[which])
-            }
+            .setItems(names) { _, which -> applySheetToUi(characters[which]) }
             .show()
     }
 
     private fun applySheetToUi(s: CharacterSheet) {
         currentId = s.id
+        etGroup.setText(s.group)
+        etTags.setText(s.tags)
         etName.setText(s.characterName)
-        etRace.setText(s.race)
+        etAka.setText(s.aka)
+        etAkaRuby.setText(s.akaRuby)
         etPlayer.setText(s.playerName)
+        etExp.setText(s.exp.toString())
+        etMoney.setText(s.money.toString())
+        etDeposit.setText(s.deposit.toString())
+        etDebt.setText(s.debt.toString())
+        etHonor.setText(s.honor.toString())
+        etDishonor.setText(s.dishonor.toString())
+        etRank.setText(s.adventurerRank)
+        etRegNote.setText(s.regulationNote)
+        etRace.setText(s.race)
+        etRaceAbility.setText(s.raceAbility)
+        etAge.setText(s.age)
+        etGender.setText(s.gender)
+        etSin.setText(s.sin.toString())
+        etBirth.setText(s.birth)
+        etFaith.setText(s.faith)
+
         etTec.setText(s.sttBaseTec.toString())
         etPhy.setText(s.sttBasePhy.toString())
         etSpi.setText(s.sttBaseSpi.toString())
@@ -194,50 +347,124 @@ class CharacterActivity : AppCompatActivity() {
         etD.setText(s.sttBaseD.toString())
         etE.setText(s.sttBaseE.toString())
         etF.setText(s.sttBaseF.toString())
-        etLvFig.setText(s.skillLevel("lvFig").toString())
-        etLvGra.setText(s.skillLevel("lvGra").toString())
-        etLvFen.setText(s.skillLevel("lvFen").toString())
-        etLvSho.setText(s.skillLevel("lvSho").toString())
-        etLvSor.setText(s.skillLevel("lvSor").toString())
-        etLvSco.setText(s.skillLevel("lvSco").toString())
+        etGrowA.setText(s.sttGrowA.toString())
+        etGrowB.setText(s.sttGrowB.toString())
+        etGrowC.setText(s.sttGrowC.toString())
+        etGrowD.setText(s.sttGrowD.toString())
+        etGrowE.setText(s.sttGrowE.toString())
+        etGrowF.setText(s.sttGrowF.toString())
+        etAddA.setText(s.sttAddA.toString())
+        etAddB.setText(s.sttAddB.toString())
+        etAddC.setText(s.sttAddC.toString())
+        etAddD.setText(s.sttAddD.toString())
+        etAddE.setText(s.sttAddE.toString())
+        etAddF.setText(s.sttAddF.toString())
+        etVitResistAdd.setText(s.vitResistAdd.toString())
+        etMndResistAdd.setText(s.mndResistAdd.toString())
+        etHpAdd.setText(s.hpAdd.toString())
+        etMpAdd.setText(s.mpAdd.toString())
+
+        skillInputs.forEach { (key, editText) ->
+            editText.setText(s.skillLevel(key).toString())
+        }
+
+        etCommonClasses.setText(s.commonClassesText)
+        etCombatFeats.setText(s.combatFeatsText)
+        etMysticArts.setText(s.mysticArtsText)
+        etCrafts.setText(s.craftsText)
+        etLanguages.setText(s.languagesText)
+        etStatusEffects.setText(s.statusEffectNote)
+        etItems.setText(s.itemsText)
+        etHonorItems.setText(s.honorItemsText)
+        etAppearanceMemo.setText(s.appearanceMemo)
+        etSessionHistory.setText(s.sessionHistoryText)
+
         val w = s.weapons.firstOrNull() ?: WeaponEntry()
         etWeaponName.setText(w.name)
+        etWeaponUsage.setText(w.usage)
+        etWeaponReqStr.setText(w.reqStr.toString())
+        etWeaponHit.setText(w.hitMod.toString())
         etWeaponK.setText(w.k.toString())
         etWeaponC.setText(w.critical.toString())
         etWeaponDb.setText(w.extraDb.toString())
+        etWeaponCategory.setText(w.category)
+        etWeaponNote.setText(w.note)
+
+        val ar = s.armors.firstOrNull() ?: ArmorEntry()
+        etArmorName.setText(ar.name)
+        etArmorCategory.setText(ar.category)
+        etArmorDef.setText(ar.defPoint.toString())
+        etArmorEva.setText(ar.evaMod.toString())
+
+        etAccessoriesText.setText(
+            s.accessories.joinToString("\n") { "${it.slot}: ${it.name}" + if (it.note.isNotBlank()) " (${it.note})" else "" }
+        )
         updateDerivedStats(s)
     }
 
     private fun buildSheetFromUi(): CharacterSheet {
         fun EditText.num(): Int = text.toString().toIntOrNull() ?: 0
-        val skills = mutableMapOf<String, Int>()
-        if (etLvFig.num() > 0) skills["lvFig"] = etLvFig.num()
-        if (etLvGra.num() > 0) skills["lvGra"] = etLvGra.num()
-        if (etLvFen.num() > 0) skills["lvFen"] = etLvFen.num()
-        if (etLvSho.num() > 0) skills["lvSho"] = etLvSho.num()
-        if (etLvSor.num() > 0) skills["lvSor"] = etLvSor.num()
-        if (etLvSco.num() > 0) skills["lvSco"] = etLvSco.num()
+        fun EditText.str(): String = text.toString().trim()
 
-        val mainSkill = when {
-            etLvFig.num() >= maxOf(etLvGra.num(), etLvFen.num(), etLvSho.num()) -> "lvFig"
-            etLvGra.num() >= maxOf(etLvFen.num(), etLvSho.num()) -> "lvGra"
-            etLvFen.num() >= etLvSho.num() -> "lvFen"
-            else -> "lvSho"
+        val skillsMap = mutableMapOf<String, Int>()
+        skillInputs.forEach { (key, editText) ->
+            val v = editText.num()
+            if (v > 0) skillsMap[key] = v
         }
 
+        val mainSkill = listOf("lvFig", "lvGra", "lvBat", "lvFen", "lvSho")
+            .maxByOrNull { skillsMap[it] ?: 0 } ?: "lvFig"
+
         val weapon = WeaponEntry(
-            name = etWeaponName.text.toString().trim().ifEmpty { "武器" },
-            skillKey = mainSkill,
+            name = etWeaponName.str().ifEmpty { "武器" },
+            usage = etWeaponUsage.str().ifEmpty { "1H" },
+            reqStr = etWeaponReqStr.num(),
+            hitMod = etWeaponHit.num(),
             k = etWeaponK.num().coerceIn(0, 100),
             critical = etWeaponC.num().coerceAtLeast(3),
-            extraDb = etWeaponDb.num()
+            extraDb = etWeaponDb.num(),
+            category = etWeaponCategory.str().ifEmpty { "ソード" },
+            skillKey = mainSkill,
+            note = etWeaponNote.str()
         )
+        val armor = ArmorEntry(
+            name = etArmorName.str(),
+            category = etArmorCategory.str().ifEmpty { "非金属鎧" },
+            defPoint = etArmorDef.num(),
+            evaMod = etArmorEva.num()
+        )
+        val accList = etAccessoriesText.str().lines()
+            .filter { it.isNotBlank() }
+            .map { line ->
+                val parts = line.split(":", limit = 2)
+                if (parts.size == 2) AccessoryEntry(parts[0].trim(), parts[1].trim())
+                else AccessoryEntry("他", line.trim())
+            }
+            .ifEmpty { CharacterSheet.defaultAccessories() }
 
         return CharacterSheet(
-            id = currentId.ifBlank { java.util.UUID.randomUUID().toString() },
-            characterName = etName.text.toString().trim().ifEmpty { "名称未入力" },
-            race = etRace.text.toString().trim().ifEmpty { "人間" },
-            playerName = etPlayer.text.toString().trim(),
+            id = currentId.ifBlank { UUID.randomUUID().toString() },
+            group = etGroup.str().ifEmpty { "pc" },
+            tags = etTags.str(),
+            characterName = etName.str().ifEmpty { "名称未入力" },
+            aka = etAka.str(),
+            akaRuby = etAkaRuby.str(),
+            playerName = etPlayer.str(),
+            exp = etExp.num().let { if (it == 0) 3000 else it },
+            money = etMoney.num(),
+            deposit = etDeposit.num(),
+            debt = etDebt.num(),
+            honor = etHonor.num(),
+            dishonor = etDishonor.num(),
+            adventurerRank = etRank.str(),
+            regulationNote = etRegNote.str(),
+            race = etRace.str().ifEmpty { "人間" },
+            raceAbility = etRaceAbility.str(),
+            age = etAge.str(),
+            gender = etGender.str(),
+            sin = etSin.num(),
+            birth = etBirth.str(),
+            faith = etFaith.str(),
             sttBaseTec = etTec.num(),
             sttBasePhy = etPhy.num(),
             sttBaseSpi = etSpi.num(),
@@ -247,8 +474,36 @@ class CharacterActivity : AppCompatActivity() {
             sttBaseD = etD.num(),
             sttBaseE = etE.num(),
             sttBaseF = etF.num(),
-            skills = skills,
-            weapons = listOf(weapon)
+            sttGrowA = etGrowA.num(),
+            sttGrowB = etGrowB.num(),
+            sttGrowC = etGrowC.num(),
+            sttGrowD = etGrowD.num(),
+            sttGrowE = etGrowE.num(),
+            sttGrowF = etGrowF.num(),
+            sttAddA = etAddA.num(),
+            sttAddB = etAddB.num(),
+            sttAddC = etAddC.num(),
+            sttAddD = etAddD.num(),
+            sttAddE = etAddE.num(),
+            sttAddF = etAddF.num(),
+            vitResistAdd = etVitResistAdd.num(),
+            mndResistAdd = etMndResistAdd.num(),
+            hpAdd = etHpAdd.num(),
+            mpAdd = etMpAdd.num(),
+            skills = skillsMap,
+            commonClassesText = etCommonClasses.str(),
+            combatFeatsText = etCombatFeats.str(),
+            mysticArtsText = etMysticArts.str(),
+            craftsText = etCrafts.str(),
+            languagesText = etLanguages.str(),
+            statusEffectNote = etStatusEffects.str(),
+            itemsText = etItems.str(),
+            honorItemsText = etHonorItems.str(),
+            appearanceMemo = etAppearanceMemo.str(),
+            sessionHistoryText = etSessionHistory.str(),
+            weapons = listOf(weapon),
+            armors = listOf(armor),
+            accessories = accList
         )
     }
 
@@ -257,6 +512,7 @@ class CharacterActivity : AppCompatActivity() {
         tvDerivedStats.text =
             "冒険者Lv:${s.adventurerLevel()}  HP:${s.maxHp()}  MP:${s.maxMp()}  生命抵抗:${s.vitResist()}  精神抵抗:${s.mndResist()}\n" +
                 "器:${s.dex()}(+${s.dexB()}) 敏:${s.agi()}(+${s.agiB()}) 筋:${s.str()}(+${s.strB()}) 生:${s.vit()}(+${s.vitB()}) 知:${s.intel()}(+${s.intB()}) 精:${s.mnd()}(+${s.mndB()})\n" +
+                "魔物知識:${s.monsterKnowledge()}  先制:${s.initiative()}  移動:${s.limitMove()}/${s.moveSpeed()}/${s.dashMove()}m\n" +
                 "武器抽出値 → k【${w.k}】@【${w.critical}】db【${s.calcWeaponDb(w)}】"
     }
 }
