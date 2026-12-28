@@ -3,6 +3,7 @@ package com.example.sw25floating
 import android.net.Uri
 import android.os.Bundle
 import android.widget.ArrayAdapter
+import android.widget.AutoCompleteTextView
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Spinner
@@ -13,7 +14,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import org.json.JSONObject
 import java.util.UUID
-import android.widget.AutoCompleteTextView
 
 class CharacterActivity : AppCompatActivity() {
 
@@ -139,8 +139,9 @@ class CharacterActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_character)
         bindViews()
+        GameDatabase.ensureLoaded(this)
         setupBuildSpinners()
-        
+        setupEquipmentDropdowns()
 
         characters = CharacterStore.loadAll(this)
         if (characters.isNotEmpty()) applySheetToUi(characters.first()) else applySheetToUi(CharacterSheet())
@@ -213,6 +214,49 @@ class CharacterActivity : AppCompatActivity() {
         spBuildRole.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, roles)
     }
 
+    private fun setupEquipmentDropdowns() {
+        // 武器：プルダウン表示＋手入力で部分一致検索
+        val weaponAdapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_dropdown_item_1line,
+            GameDatabase.weapons
+        )
+        etWeaponName.setAdapter(weaponAdapter)
+        etWeaponName.threshold = 1
+        etWeaponName.setOnClickListener { etWeaponName.showDropDown() }
+        etWeaponName.setOnItemClickListener { parent, _, position, _ ->
+            val w = parent.getItemAtPosition(position) as? DbWeapon ?: return@setOnItemClickListener
+            etWeaponName.setText(w.name, false)
+            etWeaponUsage.setText(w.usage)
+            etWeaponReqStr.setText(w.reqStr.toString())
+            etWeaponHit.setText(w.hit.toString())
+            etWeaponK.setText(w.k.toString())
+            etWeaponC.setText(w.c.toString())
+            etWeaponDb.setText(w.db.toString())
+            etWeaponCategory.setText(w.category)
+            updateDerivedStats(buildSheetFromUi())
+            Toast.makeText(this, "「${w.name}」の性能を反映しました", Toast.LENGTH_SHORT).show()
+        }
+
+        // 防具：プルダウン表示＋手入力で部分一致検索
+        val armorAdapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_dropdown_item_1line,
+            GameDatabase.armors
+        )
+        etArmorName.setAdapter(armorAdapter)
+        etArmorName.threshold = 1
+        etArmorName.setOnClickListener { etArmorName.showDropDown() }
+        etArmorName.setOnItemClickListener { parent, _, position, _ ->
+            val ar = parent.getItemAtPosition(position) as? DbArmor ?: return@setOnItemClickListener
+            etArmorName.setText(ar.name, false)
+            etArmorCategory.setText(ar.category)
+            etArmorDef.setText(ar.def.toString())
+            etArmorEva.setText(ar.eva.toString())
+            Toast.makeText(this, "「${ar.name}」の性能を反映しました", Toast.LENGTH_SHORT).show()
+        }
+    }
+
     private fun runAutoBuild() {
         val mode = spBuildMode.selectedItemPosition
         val race = CharacterDatabase.RACES[spBuildRace.selectedItemPosition]
@@ -240,11 +284,11 @@ class CharacterActivity : AppCompatActivity() {
         // ③ おまかせ一括（技能・メイン武器までセット）
         if (mode >= 2) {
             val role = spBuildRole.selectedItem.toString()
-val preset = CharacterDatabase.buildPresetForRole(role)
+            val preset = CharacterDatabase.buildPresetForRole(role)
             val weapon = preset.weapon
             skillInputs.values.forEach { it.setText("0") }
             preset.skills.forEach { (k, v) -> skillInputs[k]?.setText(v.toString()) }
-            etWeaponName.setText(weapon.name)
+            etWeaponName.setText(weapon.name, false)
             etWeaponUsage.setText(weapon.usage)
             etWeaponReqStr.setText(weapon.reqStr.toString())
             etWeaponK.setText(weapon.k.toString())
@@ -448,7 +492,7 @@ val preset = CharacterDatabase.buildPresetForRole(role)
         etSessionHistory.setText(s.sessionHistoryText)
 
         val w = s.weapons.firstOrNull() ?: WeaponEntry()
-        etWeaponName.setText(w.name)
+        etWeaponName.setText(w.name, false)
         etWeaponUsage.setText(w.usage)
         etWeaponReqStr.setText(w.reqStr.toString())
         etWeaponHit.setText(w.hitMod.toString())
@@ -459,7 +503,7 @@ val preset = CharacterDatabase.buildPresetForRole(role)
         etWeaponNote.setText(w.note)
 
         val ar = s.armors.firstOrNull() ?: ArmorEntry()
-        etArmorName.setText(ar.name)
+        etArmorName.setText(ar.name, false)
         etArmorCategory.setText(ar.category)
         etArmorDef.setText(ar.defPoint.toString())
         etArmorEva.setText(ar.evaMod.toString())
