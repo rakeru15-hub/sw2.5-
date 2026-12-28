@@ -25,10 +25,10 @@ jobs:
           mv AndroidManifest.xml app/src/main/AndroidManifest.xml
           mv sw25_rating_table.json app/src/main/assets/sw25_rating_table.json
 
-          mv CalcModels.kt PresetStore.kt FloatingCalcService.kt MainActivity.kt RatingCalculator.kt app/src/main/java/com/example/sw25floating/
-
+          mv CalcModels.kt PresetStore.kt CharacterModels.kt CharacterStore.kt CharacterActivity.kt FloatingCalcService.kt MainActivity.kt RatingCalculator.kt app/src/main/java/com/example/sw25floating/
+         
           mv bg_btn_primary.xml bg_floating_bubble.xml bg_floating_card.xml bg_input_box.xml bg_preset_chip.xml bg_result_panel.xml ic_launcher.xml app/src/main/res/drawable/
-          mv activity_main.xml layout_floating_calc.xml app/src/main/res/layout/
+          mv activity_main.xml activity_character.xml layout_floating_calc.xml app/src/main/res/layout/
           mv colors.xml strings.xml themes.xml app/src/main/res/values/
 
           cat << 'EOF' > build.gradle.kts
