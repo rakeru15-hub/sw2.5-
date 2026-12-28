@@ -4,77 +4,131 @@ import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** アプリ内でそのまま計算・表示に使えるシンプルな武器データ */
+/** JSONから読み込む種族データ */
+data class DbRace(
+    val id: String,
+    val name: String,
+    val sin: Int,
+    val languages: String,
+    val features: String,
+    val diceA: String,
+    val diceB: String,
+    val diceC: String,
+    val diceD: String,
+    val diceE: String,
+    val diceF: String
+)
+
+/** 武器データ（計算機にそのまま渡せるフラット構造） */
 data class DbWeapon(
     val id: String,
     val name: String,
-    val category: String,   // ソード, アックス, スピア 等
-    val rank: String,       // B, A, S, SS
-    val usage: String,      // 1H, 2H, 1H両 等
-    val reqStr: Int,        // 必筋
-    val hit: Int,           // 命中修正
-    val k: Int,             // 威力 0..100
-    val c: Int,             // C値
-    val db: Int,            // 武器固有の追加D
+    val category: String,
+    val rank: String,
+    val usage: String,
+    val reqStr: Int,
+    val hit: Int,
+    val k: Int,
+    val c: Int,
+    val db: Int,
     val price: Int?
-)
+) {
+    /** プルダウン・検索表示用 */
+    override fun toString(): String = "$name [$category/$rank] k$k @$c"
+}
 
 /** 防具データ */
 data class DbArmor(
     val id: String,
     val name: String,
-    val category: String,   // 非金属鎧, 金属鎧, 盾
+    val category: String,
     val rank: String,
     val reqStr: Int,
     val eva: Int,
     val def: Int,
     val price: Int?
-)
+) {
+    override fun toString(): String = "$name [$category/$rank] 防$def 回$eva"
+}
 
-/** 魔法データ（威力計算にそのまま渡せる） */
+/** 魔法データ */
 data class DbMagic(
     val id: String,
     val name: String,
-    val category: String,   // 真語魔法, 操霊魔法 等
+    val category: String,
     val level: Int,
     val mpCost: Int,
-    val k: Int?,            // 攻撃・回復魔法の威力（ない場合はnull）
-    val c: Int?,            // C値（ない場合はnull）
+    val k: Int?,
+    val c: Int?,
     val summary: String
-)
+) {
+    override fun toString(): String = "$name ($category Lv.$level)"
+}
 
 /**
- * 外部JSON（sw25_item_and_mount_data.json / sw25_skills_and_magic_database-1.json）を
- * フラットで扱いやすいリストに変換して保持するデータベース
+ * 全データベースを assets/ のJSONから統一的に読み込む管理クラス
+ * - sw25_character_creation_database.json
+ * - sw25_item_and_mount_data.json
+ * - sw25_skills_and_magic_database-1.json
  */
 object GameDatabase {
     private var loaded = false
 
+    val races = mutableListOf<DbRace>()
     val weapons = mutableListOf<DbWeapon>()
     val armors = mutableListOf<DbArmor>()
     val magics = mutableListOf<DbMagic>()
 
     fun ensureLoaded(context: Context) {
         if (loaded) return
+        loadRaces(context)
         loadItems(context)
         loadMagics(context)
         loaded = true
     }
 
-    /** 武器を名前やカテゴリで検索 */
-    fun findWeapons(query: String = ""): List<DbWeapon> =
-        if (query.isBlank()) weapons else weapons.filter { it.name.contains(query) || it.category.contains(query) }
-
-    /** 魔法を名前や系統で検索 */
-    fun findMagics(query: String = ""): List<DbMagic> =
-        if (query.isBlank()) magics else magics.filter { it.name.contains(query) || it.category.contains(query) }
+    private fun loadRaces(context: Context) {
+        try {
+            val raw = context.assets.open("sw25_character_creation_database.json")
+                .bufferedReader(Charsets.UTF_8).use { it.readText() }
+            val arr = JSONObject(raw).optJSONArray("races") ?: return
+            for (i in 0 until arr.length()) {
+                val o = arr.optJSONObject(i) ?: continue
+                val dice = o.optJSONObject("ability_dice")
+                val langs = o.optJSONArray("initial_languages")?.let { a ->
+                    (0 until a.length()).joinToString(" / ") { a.optString(it) }
+                } ?: ""
+                val feats = o.optJSONArray("features")?.let { a ->
+                    (0 until a.length()).joinToString(" / ") {
+                        a.optJSONObject(it)?.optString("name", "") ?: ""
+                    }
+                } ?: ""
+                races.add(
+                    DbRace(
+                        id = o.optString("id"),
+                        name = o.optString("name"),
+                        sin = o.optInt("穢れ", 0),
+                        languages = langs,
+                        features = feats,
+                        diceA = dice?.optString("A", "2d") ?: "2d",
+                        diceB = dice?.optString("B", "2d") ?: "2d",
+                        diceC = dice?.optString("C", "2d") ?: "2d",
+                        diceD = dice?.optString("D", "2d") ?: "2d",
+                        diceE = dice?.optString("E", "2d") ?: "2d",
+                        diceF = dice?.optString("F", "2d") ?: "2d"
+                    )
+                )
+            }
+        } catch (_: Exception) {
+            // 未配置時は既存の CharacterDatabase.RACES をフォールバック利用
+        }
+    }
 
     private fun loadItems(context: Context) {
         try {
             val raw = context.assets.open("sw25_item_and_mount_data.json")
                 .bufferedReader(Charsets.UTF_8).use { it.readText() }
             val arr = JSONObject(raw).optJSONArray("items") ?: return
-
             for (i in 0 until arr.length()) {
                 val o = arr.optJSONObject(i) ?: continue
                 when (o.optString("category")) {
@@ -113,7 +167,6 @@ object GameDatabase {
                 }
             }
         } catch (_: Exception) {
-            // 未配置でも落ちないように保護
         }
     }
 
@@ -131,8 +184,7 @@ object GameDatabase {
                 for (i in 0 until arr.length()) {
                     val o = arr.optJSONObject(i) ?: continue
                     val rt = o.optJSONObject("rating_table")
-                    val costObj = o.optJSONObject("cost")
-                    val mp = costObj?.optInt("value", 0) ?: 0
+                    val mp = o.optJSONObject("cost")?.optInt("value", 0) ?: 0
                     magics.add(
                         DbMagic(
                             id = o.optString("id"),
@@ -165,7 +217,6 @@ object GameDatabase {
                 }
             }
         } catch (_: Exception) {
-            // 未配置でも落ちないように保護
         }
     }
 }
