@@ -16,6 +16,12 @@ data class RaceData(
     val diceF: String
 )
 
+/** Pairの入れ子を避けるための役割テンプレート用クラス */
+data class RoleBuildPreset(
+    val skills: Map<String, Int>,
+    val weapon: WeaponEntry
+)
+
 object CharacterDatabase {
 
     val RACES: List<RaceData> = listOf(
@@ -71,14 +77,24 @@ object CharacterDatabase {
     }
 
     /** 役割テンプレート */
-    fun buildPresetForRole(role: String): Pair, WeaponEntry> = when (role) {
-        "前衛戦士（ファイター）" -> mapOf("lvFig" to 2, "lvSco" to 1) to
-            WeaponEntry(name = "ロングソード", usage = "1H両", reqStr = 13, k = 18, critical = 10, category = "ソード", skillKey = "lvFig")
-        "軽戦士（フェンサー）" -> mapOf("lvFen" to 2, "lvSco" to 1) to
-            WeaponEntry(name = "サーベル", usage = "1H", reqStr = 10, k = 10, critical = 9, category = "ソード", skillKey = "lvFen")
-        "射手（シューター）" -> mapOf("lvSho" to 2, "lvRan" to 1) to
-            WeaponEntry(name = "ロングボウ", usage = "2H", reqStr = 12, k = 22, critical = 10, category = "ボウ", skillKey = "lvSho")
-        else -> mapOf("lvSor" to 2, "lvSag" to 1) to
-            WeaponEntry(name = "クォータースタッフ", usage = "2H", reqStr = 4, k = 14, critical = 12, category = "スタッフ", skillKey = "lvSor")
+    fun buildPresetForRole(role: String): RoleBuildPreset {
+        return when (role) {
+            "前衛戦士（ファイター）" -> RoleBuildPreset(
+                skills = mapOf("lvFig" to 2, "lvSco" to 1),
+                weapon = WeaponEntry(name = "ロングソード", usage = "1H両", reqStr = 13, k = 18, critical = 10, category = "ソード", skillKey = "lvFig")
+            )
+            "軽戦士（フェンサー）" -> RoleBuildPreset(
+                skills = mapOf("lvFen" to 2, "lvSco" to 1),
+                weapon = WeaponEntry(name = "サーベル", usage = "1H", reqStr = 10, k = 10, critical = 9, category = "ソード", skillKey = "lvFen")
+            )
+            "射手（シューター）" -> RoleBuildPreset(
+                skills = mapOf("lvSho" to 2, "lvRan" to 1),
+                weapon = WeaponEntry(name = "ロングボウ", usage = "2H", reqStr = 12, k = 22, critical = 10, category = "ボウ", skillKey = "lvSho")
+            )
+            else -> RoleBuildPreset(
+                skills = mapOf("lvSor" to 2, "lvSag" to 1),
+                weapon = WeaponEntry(name = "クォータースタッフ", usage = "2H", reqStr = 4, k = 14, critical = 12, category = "スタッフ", skillKey = "lvSor")
+            )
+        }
     }
 }
