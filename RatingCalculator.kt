@@ -66,7 +66,7 @@ class RatingCalculator(context: Context) {
 
     fun lookupDamage(rating: Int, rollSum: Int): Int {
         val damages = table[rating]
-            ?: throw IllegalArgumentException("威力は1〜100の間で入力してください")
+            ?: throw IllegalArgumentException("威力は0〜100の間で入力してください")
         if (rollSum !in 2..12) {
             throw IllegalArgumentException("出目は2〜12である必要があります")
         }
@@ -79,7 +79,7 @@ class RatingCalculator(context: Context) {
         damageBonus: Int,
         random: Random = Random.Default
     ): CalculationResult {
-        require(rating in 1..100) { "威力(k)は1〜100で入力してください" }
+        require(rating in 0..100) { "威力(k)は0〜100で入力してください" }
         require(criticalValue >= 3) { "クリティカル値(@)は3以上で入力してください" }
 
         val steps = mutableListOf<DiceRollStep>()
