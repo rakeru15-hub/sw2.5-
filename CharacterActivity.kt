@@ -238,9 +238,10 @@ class CharacterActivity : AppCompatActivity() {
         // ③ おまかせ一括（技能・メイン武器までセット）
         if (mode >= 2) {
             val role = spBuildRole.selectedItem.toString()
-            val (skillsMap, weapon) = CharacterDatabase.buildPresetForRole(role)
+val preset = CharacterDatabase.buildPresetForRole(role)
+            val weapon = preset.weapon
             skillInputs.values.forEach { it.setText("0") }
-            skillsMap.forEach { (k, v) -> skillInputs[k]?.setText(v.toString()) }
+            preset.skills.forEach { (k, v) -> skillInputs[k]?.setText(v.toString()) }
             etWeaponName.setText(weapon.name)
             etWeaponUsage.setText(weapon.usage)
             etWeaponReqStr.setText(weapon.reqStr.toString())
