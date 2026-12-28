@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_dark">#14171F</color>
+    <color name="surface_card">#E61E2430</color>
+    <color name="surface_panel">#1F2532</color>
+    <color name="surface_input">#2B3345</color>
+    <color name="text_primary">#F3F6FA</color>
+    <color name="text_secondary">#9BA7BA</color>
+    <color name="accent_blue">#4F8EF7</color>
+    <color name="accent_green">#4ADE80</color>
+    <color name="accent_amber">#FBBF24</color>
+    <color name="accent_red">#F87171</color>
+    <color name="stroke_subtle">#364156</color>
+</resources>
