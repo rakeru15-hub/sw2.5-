@@ -13,6 +13,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import org.json.JSONObject
 import java.util.UUID
+import android.widget.AutoCompleteTextView
 
 class CharacterActivity : AppCompatActivity() {
 
@@ -88,7 +89,7 @@ class CharacterActivity : AppCompatActivity() {
     private lateinit var etAppearanceMemo: EditText
     private lateinit var etSessionHistory: EditText
 
-    private lateinit var etWeaponName: EditText
+    private lateinit var etWeaponName: AutoCompleteTextView
     private lateinit var etWeaponUsage: EditText
     private lateinit var etWeaponReqStr: EditText
     private lateinit var etWeaponHit: EditText
@@ -97,7 +98,7 @@ class CharacterActivity : AppCompatActivity() {
     private lateinit var etWeaponDb: EditText
     private lateinit var etWeaponCategory: EditText
     private lateinit var etWeaponNote: EditText
-    private lateinit var etArmorName: EditText
+    private lateinit var etArmorName: AutoCompleteTextView
     private lateinit var etArmorCategory: EditText
     private lateinit var etArmorDef: EditText
     private lateinit var etArmorEva: EditText
@@ -139,6 +140,7 @@ class CharacterActivity : AppCompatActivity() {
         setContentView(R.layout.activity_character)
         bindViews()
         setupBuildSpinners()
+        
 
         characters = CharacterStore.loadAll(this)
         if (characters.isNotEmpty()) applySheetToUi(characters.first()) else applySheetToUi(CharacterSheet())
