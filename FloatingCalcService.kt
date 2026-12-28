@@ -21,6 +21,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import kotlin.math.abs
 
 class FloatingCalcService : Service() {
@@ -48,6 +49,10 @@ class FloatingCalcService : Service() {
     private lateinit var etDb: EditText
     private lateinit var tvResult: TextView
     private lateinit var tvDetail: TextView
+    private lateinit var presetButtons: List<TextView>
+
+    private var presets: List<CalcPreset> = emptyList()
+    private var activeSlot: Int = 0
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -156,6 +161,15 @@ class FloatingCalcService : Service() {
         tvResult = floatingView.findViewById(R.id.float_tv_result)
         tvDetail = floatingView.findViewById(R.id.float_tv_detail)
 
+        presetButtons = listOf(
+            floatingView.findViewById(R.id.float_preset_0),
+            floatingView.findViewById(R.id.float_preset_1),
+            floatingView.findViewById(R.id.float_preset_2),
+            floatingView.findViewById(R.id.float_preset_3),
+            floatingView.findViewById(R.id.float_preset_4),
+            floatingView.findViewById(R.id.float_preset_5)
+        )
+
         val btnMinimize: TextView = floatingView.findViewById(R.id.btn_minimize)
         val btnClose: TextView = floatingView.findViewById(R.id.btn_close)
         val btnRoll: Button = floatingView.findViewById(R.id.float_btn_calc)
@@ -164,6 +178,49 @@ class FloatingCalcService : Service() {
         etRating.setText(prefs.getString(KEY_RATING, "25"))
         etCrit.setText(prefs.getString(KEY_CRIT, "5"))
         etDb.setText(prefs.getString(KEY_DB, "5"))
+
+        reloadPresets()
+
+        presetButtons.forEachIndexed { index, tv ->
+            // タップ：プリセットを即座に読み込み
+            tv.setOnClickListener {
+                activeSlot = index
+                PresetStore.setActiveSlot(this, index)
+                val p = presets[index]
+                if (!p.isEmpty) {
+                    etRating.setText(p.effectiveK().toString())
+                    etCrit.setText(p.effectiveCritical().toString())
+                    etDb.setText(p.effectiveDb().toString())
+                    tvDetail.text = "読込: ${p.displayTitle()}"
+                } else {
+                    tvDetail.text = "枠${index + 1}は未保存（長押しで上書き保存）"
+                }
+                refreshPresetUi()
+            }
+
+            // 長押し：現在の k/@/db をその枠に上書き保存
+            tv.setOnLongClickListener {
+                val k = etRating.text.toString().toIntOrNull()
+                val c = etCrit.text.toString().toIntOrNull()
+                val db = etDb.text.toString().toIntOrNull()
+                if (k != null && c != null && db != null) {
+                    activeSlot = index
+                    val existing = presets[index]
+                    presets = PresetStore.saveSlot(
+                        context = this,
+                        slot = index,
+                        name = existing.displayTitle(),
+                        baseK = k,
+                        baseCritical = c,
+                        baseDb = db,
+                        modifiers = existing.modifiers
+                    )
+                    tvDetail.text = "保存: ${presets[index].displayTitle()} (k$k @$c db$db)"
+                    refreshPresetUi()
+                }
+                true
+            }
+        }
 
         btnMinimize.setOnClickListener {
             setMinimized(true)
@@ -178,7 +235,10 @@ class FloatingCalcService : Service() {
         }
 
         attachDragListener(dragHandle, onClick = null)
-        attachDragListener(minimizedBubble, onClick = { setMinimized(false) })
+        attachDragListener(minimizedBubble, onClick = {
+            reloadPresets()
+            setMinimized(false)
+        })
 
         // EditTextタップ時にキーボードが上がるようフォーカス制御
         val focusEnabler = View.OnTouchListener { _, _ ->
@@ -197,6 +257,31 @@ class FloatingCalcService : Service() {
         }
 
         windowManager.addView(floatingView, layoutParams)
+    }
+
+    private fun reloadPresets() {
+        presets = PresetStore.loadAll(this)
+        activeSlot = PresetStore.getActiveSlot(this)
+        refreshPresetUi()
+    }
+
+    private fun refreshPresetUi() {
+        presets.forEachIndexed { index, preset ->
+            val tv = presetButtons[index]
+            tv.text = preset.displayTitle()
+            tv.setBackgroundColor(
+                ContextCompat.getColor(
+                    this,
+                    if (index == activeSlot) R.color.accent_blue else R.color.surface_input
+                )
+            )
+            tv.setTextColor(
+                ContextCompat.getColor(
+                    this,
+                    if (index == activeSlot || !preset.isEmpty) R.color.text_primary else R.color.text_secondary
+                )
+            )
+        }
     }
 
     private fun setMinimized(minimize: Boolean) {
