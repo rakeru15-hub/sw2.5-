@@ -40,13 +40,15 @@ data class StatModifier(
  * プリセット1枠分（将来のキャラクターデータ・コマンド戦闘へそのまま紐付け可能）
  */
 data class CalcPreset(
-    val slot: Int,                  // 0..5
-    val name: String,               // 自由変更できる表示名
+    val slot: Int,
+    val name: String,
     val baseK: Int = 25,
     val baseCritical: Int = 10,
     val baseDb: Int = 0,
     val modifiers: List<StatModifier> = emptyList(),
-    val isEmpty: Boolean = true
+    val isEmpty: Boolean = true,
+    val linkedCharacterId: String? = null,
+    val linkedWeaponIndex: Int = 0
 ) {
     fun effectiveK(): Int =
         (baseK + modifiers.filter { it.enabled && it.target == "k" }.sumOf { it.delta })
