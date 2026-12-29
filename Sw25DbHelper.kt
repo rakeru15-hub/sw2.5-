@@ -37,8 +37,8 @@ class Sw25DbHelper(private val context: Context) {
     fun openRuntimeWritable(): SQLiteDatabase = runtimeHelper.writableDatabase
     fun openRuntimeReadable(): SQLiteDatabase = runtimeHelper.readableDatabase
 
-    fun loadRaces(): List<DbRace> {
-        val out = mutableListOf<DbRace>()
+    fun loadRaces(): List<SqlRace> {
+        val out = mutableListOf<SqlRace>()
         openMaster().rawQuery(
             """
             SELECT id, name, taint, COALESCE(dice_a,'2d'), COALESCE(dice_b,'2d'),
@@ -50,7 +50,7 @@ class Sw25DbHelper(private val context: Context) {
         ).use { c ->
             while (c.moveToNext()) {
                 out.add(
-                    DbRace(
+                    SqlRace(
                         id = c.getString(0),
                         name = c.getString(1),
                         taint = c.getInt(2),
@@ -69,8 +69,8 @@ class Sw25DbHelper(private val context: Context) {
         return out
     }
 
-    fun searchWeapons(query: String = "", limit: Int = 300): List<DbWeapon> {
-        val result = mutableListOf<DbWeapon>()
+    fun searchWeapons(query: String = "", limit: Int = 300): List<SqlWeapon> {
+        val result = mutableListOf<SqlWeapon>()
         val like = "%${query.trim()}%"
         val sql = """
             SELECT w.id, w.name, w.sub_category, COALESCE(w.rank, ''), m.usage,
@@ -86,7 +86,7 @@ class Sw25DbHelper(private val context: Context) {
             db.rawQuery(sql, arrayOf(like, like, limit.toString())).use { c ->
                 while (c.moveToNext()) {
                     result.add(
-                        DbWeapon(
+                        SqlWeapon(
                             id = c.getString(0),
                             name = c.getString(1),
                             category = c.getString(2),
@@ -108,8 +108,8 @@ class Sw25DbHelper(private val context: Context) {
         return result
     }
 
-    fun searchArmors(query: String = "", limit: Int = 200): List<DbArmor> {
-        val result = mutableListOf<DbArmor>()
+    fun searchArmors(query: String = "", limit: Int = 200): List<SqlArmor> {
+        val result = mutableListOf<SqlArmor>()
         val like = "%${query.trim()}%"
         val sql = """
             SELECT id, name, sub_category, COALESCE(rank, ''), req_str, eva_mod, def_point, price
@@ -123,7 +123,7 @@ class Sw25DbHelper(private val context: Context) {
             db.rawQuery(sql, arrayOf(like, like, limit.toString())).use { c ->
                 while (c.moveToNext()) {
                     result.add(
-                        DbArmor(
+                        SqlArmor(
                             id = c.getString(0),
                             name = c.getString(1),
                             category = c.getString(2),
@@ -142,8 +142,8 @@ class Sw25DbHelper(private val context: Context) {
         return result
     }
 
-    fun searchMagics(query: String = "", onlyWithPower: Boolean = false): List<DbMagic> {
-        val result = mutableListOf<DbMagic>()
+    fun searchMagics(query: String = "", onlyWithPower: Boolean = false): List<SqlMagic> {
+        val result = mutableListOf<SqlMagic>()
         val like = "%${query.trim()}%"
         val powerClause = if (onlyWithPower) "AND power_k IS NOT NULL" else ""
         val sql = """
@@ -157,7 +157,7 @@ class Sw25DbHelper(private val context: Context) {
         openMaster().rawQuery(sql, arrayOf(like, like)).use { c ->
             while (c.moveToNext()) {
                 result.add(
-                    DbMagic(
+                    SqlMagic(
                         id = c.getString(0),
                         name = c.getString(1),
                         skillCategory = c.getString(2),
