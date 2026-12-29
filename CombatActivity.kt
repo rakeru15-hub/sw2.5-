@@ -348,9 +348,9 @@ class CombatActivity : AppCompatActivity() {
                         .filter { it.level <= u.magicSkillLv.coerceAtLeast(1) }
                         .ifEmpty { dbHelper.searchMagics(query = q, onlyWithPower = q.isBlank()).take(30) }
                 } catch (_: Exception) {
-                    listOf(
-                        DbMagic("m_eb", "エネルギー・ボルト", "真語魔法", 1, 5, 10, 10, "2(30m)/射撃", "1体", "半減", "威力10ダメージ"),
-                        DbMagic("m_ch", "キュア・ウーンズ", "神聖魔法", 2, 3, 10, null, "1(10m)/起点指定", "1体", "任意", "威力10で回復")
+listOf(
+                        SqlMagic("m_eb", "エネルギー・ボルト", "真語魔法", 1, 5, 10, 10, "2(30m)/射撃", "1体", "半減", "威力10ダメージ"),
+                        SqlMagic("m_ch", "キュア・ウーンズ", "神聖魔法", 2, 3, 10, null, "1(10m)/起点指定", "1体", "任意", "威力10で回復")
                     )
                 }
                 if (magics.isEmpty()) {
