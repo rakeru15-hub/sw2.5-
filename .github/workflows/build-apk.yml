@@ -25,10 +25,9 @@ jobs:
           mv AndroidManifest.xml app/src/main/AndroidManifest.xml
           mv sw25_rating_table.json sw25_master.db app/src/main/assets/
 
-          mv CalcModels.kt PresetStore.kt CharacterModels.kt CharacterStore.kt CharacterDatabase.kt Sw25DbModels.kt Sw25DbHelper.kt CombatModels.kt DataPackImporter.kt CharacterActivity.kt FloatingCalcService.kt MainActivity.kt RatingCalculator.kt app/src/main/java/com/example/sw25floating/
+          mv CalcModels.kt PresetStore.kt CharacterModels.kt CharacterStore.kt CharacterDatabase.kt Sw25DbModels.kt Sw25DbHelper.kt CombatModels.kt DataPackImporter.kt BasicCombatEngine.kt CombatActivity.kt CharacterActivity.kt FloatingCalcService.kt MainActivity.kt RatingCalculator.kt app/src/main/java/com/example/sw25floating/
           mv bg_btn_primary.xml bg_floating_bubble.xml bg_floating_card.xml bg_input_box.xml bg_preset_chip.xml bg_result_panel.xml ic_launcher.xml app/src/main/res/drawable/
-          mv activity_main.xml activity_character.xml layout_floating_calc.xml app/src/main/res/layout/
-          mv colors.xml strings.xml themes.xml app/src/main/res/values/
+          mv activity_main.xml activity_character.xml activity_combat.xml layout_floating_calc.xml app/src/main/res/layout/
 
           cat << 'EOF' > build.gradle.kts
           plugins {
