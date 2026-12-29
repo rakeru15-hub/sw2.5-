@@ -1,6 +1,6 @@
 package com.example.sw25floating
 
-data class DbRace(
+data class SqlRace(
     val id: String,
     val name: String,
     val taint: Int,
@@ -16,7 +16,7 @@ data class DbRace(
     override fun toString(): String = name
 }
 
-data class DbWeapon(
+data class SqlWeapon(
     val id: String,
     val name: String,
     val category: String,
@@ -32,7 +32,7 @@ data class DbWeapon(
     override fun toString(): String = "$name ($usage) [$category/$rank] k$k @$c"
 }
 
-data class DbArmor(
+data class SqlArmor(
     val id: String,
     val name: String,
     val category: String,
@@ -45,7 +45,7 @@ data class DbArmor(
     override fun toString(): String = "$name [$category/$rank] 防$def 回$eva"
 }
 
-data class DbMagic(
+data class SqlMagic(
     val id: String,
     val name: String,
     val skillCategory: String,
