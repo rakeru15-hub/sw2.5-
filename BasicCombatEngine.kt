@@ -764,7 +764,7 @@ class BasicCombatEngine(
     // =========================================================================
     // 5. 魔法行使（攻撃・回復）
     // =========================================================================
-    fun castMagic(caster: CombatUnit, magic: DbMagic, target: CombatUnit, targetPartIdx: Int = 0): String {
+    fun castMagic(caster: CombatUnit, magic: SqlMagic, target: CombatUnit, targetPartIdx: Int = 0): String {
         if (caster.movedThisTurn == MoveType.NORMAL) {
             return "通常移動を行った手番は魔法を行使できません（制限移動が必要）。"
         }
