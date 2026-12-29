@@ -148,11 +148,17 @@ class MainActivity : AppCompatActivity() {
             stopService(Intent(this, FloatingCalcService::class.java))
             Toast.makeText(this, "フロート表示を終了しました", Toast.LENGTH_SHORT).show()
         }
-val btnOpenCharacters: Button = findViewById(R.id.btn_open_characters)
+
+        val btnOpenCharacters: Button = findViewById(R.id.btn_open_characters)
         btnOpenCharacters.setOnClickListener {
             startActivity(Intent(this, CharacterActivity::class.java))
         }
-        
+
+        val btnOpenCombat: Button = findViewById(R.id.btn_open_combat)
+        btnOpenCombat.setOnClickListener {
+            startActivity(Intent(this, CombatActivity::class.java))
+        }
+
         btnCalc.setOnClickListener {
             runCalculation()
         }
