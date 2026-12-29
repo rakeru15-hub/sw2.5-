@@ -76,6 +76,18 @@ data class DbMonsterPart(
     val isCore: Boolean
 )
 
+data class DbMonsterAbility(
+    val partScope: String,
+    val actionType: String,
+    val name: String,
+    val description: String
+)
+
+data class DbMonsterSpoil(
+    val rollRange: String,
+    val itemText: String
+)
+
 data class DbMonster(
     val id: String,
     val category: String,
@@ -89,7 +101,9 @@ data class DbMonster(
     val mndResBase: Int?,
     val corePart: String,
     val extJson: String,
-    val parts: List<DbMonsterPart>
+    val parts: List<DbMonsterPart>,
+    val abilities: List<DbMonsterAbility> = emptyList(),
+    val spoils: List<DbMonsterSpoil> = emptyList()
 ) {
     override fun toString(): String = "Lv.$level $name [$category]"
 }

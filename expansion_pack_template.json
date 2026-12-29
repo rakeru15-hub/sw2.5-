@@ -14,10 +14,40 @@
       "price": 12000,
       "is_magical": true,
       "modes": [
-        { "usage": "1H両", "req_str": 13, "hit_mod": 1, "power_k": 18, "crit_c": 10, "extra_db": 2 },
-        { "usage": "2H",   "req_str": 13, "hit_mod": 1, "power_k": 23, "crit_c": 10, "extra_db": 2 }
+        {
+          "usage": "1H両",
+          "req_str": 13,
+          "hit_mod": 1,
+          "power_k": 18,
+          "crit_c": 10,
+          "extra_db": 2
+        },
+        {
+          "usage": "2H",
+          "req_str": 13,
+          "hit_mod": 1,
+          "power_k": 23,
+          "crit_c": 10,
+          "extra_db": 2
+        }
       ],
-      "ext": { "abyss_curse": null }
+      "ext": {
+        "abyss_curse": null
+      }
+    }
+  ],
+  "armors": [
+    {
+      "id": "custom_armor_01",
+      "name": "カスタムプレート",
+      "sub_category": "MetalArmor",
+      "rank": "A",
+      "req_str": 18,
+      "eva_mod": -1,
+      "def_point": 8,
+      "price": 4500,
+      "is_magical": false,
+      "ext": {}
     }
   ],
   "monsters": [
@@ -34,7 +64,20 @@
       "mnd_res_base": 6,
       "core_part": "本体",
       "parts": [
-        { "part_name": "本体", "attack_method": "魔剣", "hit_base": 8, "hit_fixed": 15, "damage_expr": "2d+7", "eva_base": 6, "eva_fixed": 13, "def_point": 5, "max_hp": 42, "max_mp": 18 }
+        {
+          "part_name": "本体",
+          "part_count": 1,
+          "attack_method": "魔剣",
+          "hit_base": 8,
+          "hit_fixed": 15,
+          "damage_expr": "2d+7",
+          "eva_base": 6,
+          "eva_fixed": 13,
+          "def_point": 5,
+          "max_hp": 42,
+          "max_mp": 18,
+          "is_core": true
+        }
       ]
     }
   ]

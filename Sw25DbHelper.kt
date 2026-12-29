@@ -37,6 +37,38 @@ class Sw25DbHelper(private val context: Context) {
     fun openRuntimeWritable(): SQLiteDatabase = runtimeHelper.writableDatabase
     fun openRuntimeReadable(): SQLiteDatabase = runtimeHelper.readableDatabase
 
+    fun loadRaces(): List<DbRace> {
+        val out = mutableListOf<DbRace>()
+        openMaster().rawQuery(
+            """
+            SELECT id, name, taint, COALESCE(dice_a,'2d'), COALESCE(dice_b,'2d'),
+                   COALESCE(dice_c,'2d'), COALESCE(dice_d,'2d'), COALESCE(dice_e,'2d'),
+                   COALESCE(dice_f,'2d'), initial_languages_json, features_json
+            FROM races ORDER BY rowid
+            """.trimIndent(),
+            null
+        ).use { c ->
+            while (c.moveToNext()) {
+                out.add(
+                    DbRace(
+                        id = c.getString(0),
+                        name = c.getString(1),
+                        taint = c.getInt(2),
+                        diceA = c.getString(3),
+                        diceB = c.getString(4),
+                        diceC = c.getString(5),
+                        diceD = c.getString(6),
+                        diceE = c.getString(7),
+                        diceF = c.getString(8),
+                        languagesJson = c.getString(9),
+                        featuresJson = c.getString(10)
+                    )
+                )
+            }
+        }
+        return out
+    }
+
     fun searchWeapons(query: String = "", limit: Int = 300): List<DbWeapon> {
         val result = mutableListOf<DbWeapon>()
         val like = "%${query.trim()}%"
@@ -148,7 +180,8 @@ class Sw25DbHelper(private val context: Context) {
         query: String = "",
         category: String = "",
         minLv: Int = 0,
-        maxLv: Int = 30
+        maxLv: Int = 30,
+        includeDetails: Boolean = false
     ): List<DbMonster> {
         val list = mutableListOf<DbMonster>()
         val like = "%${query.trim()}%"
@@ -163,7 +196,7 @@ class Sw25DbHelper(private val context: Context) {
             ORDER BY level, name
         """.trimIndent()
 
-        fun queryDb(db: SQLiteDatabase) {
+        fun queryDb(db: SQLiteDatabase, isMaster: Boolean) {
             db.rawQuery(sql, arrayOf(like, like, catArg, minLv.toString(), maxLv.toString())).use { c ->
                 while (c.moveToNext()) {
                     val mId = c.getString(0)
@@ -181,14 +214,16 @@ class Sw25DbHelper(private val context: Context) {
                             mndResBase = if (c.isNull(9)) null else c.getInt(9),
                             corePart = c.getString(10),
                             extJson = c.getString(11),
-                            parts = loadMonsterParts(db, mId)
+                            parts = loadMonsterParts(db, mId),
+                            abilities = if (includeDetails && isMaster) loadMonsterAbilities(db, mId) else emptyList(),
+                            spoils = if (includeDetails && isMaster) loadMonsterSpoils(db, mId) else emptyList()
                         )
                     )
                 }
             }
         }
-        queryDb(openMaster())
-        queryDb(openRuntimeReadable())
+        queryDb(openMaster(), true)
+        queryDb(openRuntimeReadable(), false)
         return list
     }
 
@@ -222,6 +257,32 @@ class Sw25DbHelper(private val context: Context) {
             }
         }
         return parts
+    }
+
+    private fun loadMonsterAbilities(db: SQLiteDatabase, monsterId: String): List<DbMonsterAbility> {
+        val list = mutableListOf<DbMonsterAbility>()
+        db.rawQuery(
+            "SELECT part_scope, action_type, name, COALESCE(description, '') FROM monster_abilities WHERE monster_id = ? ORDER BY id",
+            arrayOf(monsterId)
+        ).use { c ->
+            while (c.moveToNext()) {
+                list.add(DbMonsterAbility(c.getString(0), c.getString(1), c.getString(2), c.getString(3)))
+            }
+        }
+        return list
+    }
+
+    private fun loadMonsterSpoils(db: SQLiteDatabase, monsterId: String): List<DbMonsterSpoil> {
+        val list = mutableListOf<DbMonsterSpoil>()
+        db.rawQuery(
+            "SELECT COALESCE(roll_range, ''), item_text FROM monster_spoils WHERE monster_id = ? ORDER BY spoil_order",
+            arrayOf(monsterId)
+        ).use { c ->
+            while (c.moveToNext()) {
+                list.add(DbMonsterSpoil(c.getString(0), c.getString(1)))
+            }
+        }
+        return list
     }
 
     private class RuntimeDbHelper(context: Context) :
