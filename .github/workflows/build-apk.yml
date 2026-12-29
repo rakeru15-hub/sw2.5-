@@ -23,11 +23,13 @@ jobs:
 
           mv proguard-rules.pro app/proguard-rules.pro
           mv AndroidManifest.xml app/src/main/AndroidManifest.xml
-          mv sw25_rating_table.json sw25_master.db app/src/main/assets/
+          mv sw25_rating_table.json sw25_master.db sw25_character_creation_database.json sw25_item_and_mount_data.json sw25_skills_and_magic_database-1.json app/src/main/assets/
 
-          mv CalcModels.kt PresetStore.kt CharacterModels.kt CharacterStore.kt CharacterDatabase.kt Sw25DbModels.kt Sw25DbHelper.kt CombatModels.kt DataPackImporter.kt BasicCombatEngine.kt CombatActivity.kt CharacterActivity.kt FloatingCalcService.kt MainActivity.kt RatingCalculator.kt app/src/main/java/com/example/sw25floating/
+          mv BasicCombatEngine.kt CalcModels.kt CharacterActivity.kt CharacterDatabase.kt CharacterModels.kt CharacterStore.kt CombatActivity.kt CombatModels.kt DataPackImporter.kt FloatingCalcService.kt GameDatabase.kt MainActivity.kt PresetStore.kt RatingCalculator.kt Sw25DbHelper.kt Sw25DbModels.kt app/src/main/java/com/example/sw25floating/
+
           mv bg_btn_primary.xml bg_floating_bubble.xml bg_floating_card.xml bg_input_box.xml bg_preset_chip.xml bg_result_panel.xml ic_launcher.xml app/src/main/res/drawable/
           mv activity_main.xml activity_character.xml activity_combat.xml layout_floating_calc.xml app/src/main/res/layout/
+          mv colors.xml strings.xml themes.xml app/src/main/res/values/
 
           cat << 'EOF' > build.gradle.kts
           plugins {
@@ -80,6 +82,8 @@ jobs:
               implementation("com.google.android.material:material:1.12.0")
           }
           EOF
+
+          ls -la app/src/main/res/values/ app/src/main/res/layout/ app/src/main/assets/
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
