@@ -1,0 +1,41 @@
+{
+  "pack": {
+    "pack_id": "dlc_custom_01",
+    "name": "追加サプリメント／自作データパック",
+    "version": "1.0",
+    "source_book": "エピックトレジャリー等"
+  },
+  "weapons": [
+    {
+      "id": "custom_weapon_01",
+      "name": "ミスリルロングソード",
+      "sub_category": "Sword",
+      "rank": "A",
+      "price": 12000,
+      "is_magical": true,
+      "modes": [
+        { "usage": "1H両", "req_str": 13, "hit_mod": 1, "power_k": 18, "crit_c": 10, "extra_db": 2 },
+        { "usage": "2H",   "req_str": 13, "hit_mod": 1, "power_k": 23, "crit_c": 10, "extra_db": 2 }
+      ],
+      "ext": { "abyss_curse": null }
+    }
+  ],
+  "monsters": [
+    {
+      "id": "custom_mon_01",
+      "category": "蛮族",
+      "level": 5,
+      "name": "強化ゴブリン隊長",
+      "initiative": 13,
+      "notoriety": 10,
+      "weakness_val": 14,
+      "weakness": "炎属性ダメージ+3点",
+      "vit_res_base": 7,
+      "mnd_res_base": 6,
+      "core_part": "本体",
+      "parts": [
+        { "part_name": "本体", "attack_method": "魔剣", "hit_base": 8, "hit_fixed": 15, "damage_expr": "2d+7", "eva_base": 6, "eva_fixed": 13, "def_point": 5, "max_hp": 42, "max_mp": 18 }
+      ]
+    }
+  ]
+}
